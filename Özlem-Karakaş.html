@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>İşyerinde Mobbingin Çalışana Etkisi - Akademik Rapor ve Teşhis Rehberi</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #4f46e5;
+            --accent-primary-rgb: 79, 70, 229;
+            --accent-secondary: #0d9488;
+            --accent-secondary-rgb: 13, 148, 136;
+            --accent-light: #e0e7ff;
+            --accent-light-sec: #ccfbf1;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --border-radius: 16px;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            
+            --risk-low: #10b981;
+            --risk-med: #f59e0b;
+            --risk-high: #ef4444;
+            --risk-severe: #b91c1c;
+            
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #818cf8;
+            --accent-primary-rgb: 129, 140, 248;
+            --accent-secondary: #2dd4bf;
+            --accent-secondary-rgb: 45, 212, 191;
+            --accent-light: #312e81;
+            --accent-light-sec: #115e59;
+            --border-color: #334155;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* APP LAYOUT SHIELD */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        /* HEADER & THEME TOGGLE */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .header-brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-brand h1 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .header-brand span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .theme-toggle-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .sun-icon { display: none; }
+        [data-theme="dark"] .sun-icon { display: block; }
+        [data-theme="dark"] .moon-icon { display: none; }
+
+        /* RESPONSIVE LAYOUT */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        /* SIDEBAR (Desktop Only) */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 65px;
+            height: calc(100vh - 65px);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            text-align: left;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .nav-item.active {
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+        }
+
+        /* CONTENT AREA */
+        .content-container {
+            flex: 1;
+            padding: 32px 24px 80px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* BOTTOM NAV BAR (Mobile Only) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) 4px;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+            z-index: 99;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            flex: 1;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 0;
+            transition: color 0.2s ease;
+        }
+
+        .bottom-nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* ACADEMIC COVER PAGE CARD */
+        .cover-card {
+            background-color: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 40px 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-speed);
+        }
+
+        .cover-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .uni-header {
+            margin-bottom: 24px;
+        }
+
+        .uni-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .uni-header h3 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .thesis-tag {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .thesis-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+        }
+
+        .student-advisor-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 24px 0;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        @media (min-width: 576px) {
+            .student-advisor-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .meta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .cover-footer {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* SECTION AND PAGE TRANSITIONS */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TEXT AND CONTENT FORMATTING */
+        h2.section-heading {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3.subsection-heading {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: var(--accent-primary);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h4.inner-heading {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p.academic-paragraph {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            text-align: justify;
+            margin-bottom: 16px;
+            text-indent: 12px;
+        }
+
+        .academic-citation {
+            font-weight: 500;
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+        }
+
+        /* ALERTS AND CALLOUTS */
+        .callout-box {
+            background-color: var(--bg-primary);
+            border-left: 4px solid var(--accent-primary);
+            padding: 16px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 20px 0;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .alert-important {
+            background-color: rgba(var(--accent-primary-rgb), 0.05);
+            border-left: 4px solid var(--accent-primary);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .alert-important strong {
+            color: var(--text-primary);
+        }
+
+        /* LISTS */
+        ul.styled-list, ol.styled-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        ul.styled-list li, ol.styled-list li {
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        /* TABLES */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        table.academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        table.academic-table th {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        table.academic-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        table.academic-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.academic-table tr:hover td {
+            background-color: rgba(var(--accent-primary-rgb), 0.02);
+        }
+
+        /* INTERACTIVE BULB VS MOBBING toggle */
+        .toggle-card-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        @media (min-width: 768px) {
+            .toggle-card-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .diff-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .diff-card.bullying {
+            border-top: 4px solid var(--risk-med);
+        }
+
+        .diff-card.mobbing {
+            border-top: 4px solid var(--accent-primary);
+        }
+
+        .diff-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .diff-card-icon {
+            background-color: var(--bg-primary);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .diff-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .diff-card-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .diff-card-list li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 8px;
+        }
+
+        .diff-card-list li::before {
+            content: '•';
+            color: var(--accent-primary);
+            font-weight: bold;
+        }
+
+        /* ETYMOLOGY MAP */
+        .ety-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 24px 0;
+            align-items: center;
+        }
+
+        @media (min-width: 576px) {
+            .ety-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .ety-step {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            text-align: center;
+            flex: 1;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+        }
+
+        .ety-arrow {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            font-weight: bold;
+            transform: rotate(90deg);
+        }
+
+        @media (min-width: 576px) {
+            .ety-arrow {
+                transform: rotate(0deg);
+            }
+        }
+
+        .ety-lang {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .ety-term {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .ety-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* LEYMANN 5 STAGES STEPPER */
+        .stepper-container {
+            margin: 24px 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stepper-nav {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .stepper-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background-color: var(--border-color);
+            z-index: 1;
+            display: none;
+        }
+
+        @media (min-width: 576px) {
+            .stepper-line {
+                display: block;
+            }
+        }
+
+        .step-trigger {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 2;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .step-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            min-width: 60px;
+        }
+
+        .step-wrapper span {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .step-wrapper.active .step-trigger {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.4);
+        }
+
+        .step-wrapper.active span {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            padding-top: 10px;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .step-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+        }
+
+        .step-detail-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .step-detail-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* 45 BEHAVIORS SEARCH directory */
+        .search-container {
+            margin: 20px 0;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.15);
+        }
+
+        .search-icon-svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .behaviors-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .beh-category-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .beh-category-header {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            background-color: rgba(var(--accent-primary-rgb), 0.02);
+            transition: background-color 0.2s ease;
+        }
+
+        .beh-category-header:hover {
+            background-color: rgba(var(--accent-primary-rgb), 0.05);
+        }
+
+        .beh-category-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .beh-category-num {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+        }
+
+        .beh-category-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .beh-category-count {
+            font-size: 0.75rem;
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .beh-category-content {
+            display: none;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+
+        .beh-category-card.open .beh-category-content {
+            display: block;
+        }
+
+        .beh-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .beh-item {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: var(--bg-primary);
+            border-left: 3px solid var(--accent-primary);
+            transition: all 0.2s ease;
+        }
+
+        .beh-item:hover {
+            background-color: var(--accent-light);
+            color: var(--text-primary);
+        }
+
+        /* DIKEY & YATAY MOBBING FLOW diagram */
+        .diagram-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .diagram-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .diagram-node {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .diagram-node:hover {
+            border-color: var(--accent-primary);
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            transform: scale(1.02);
+        }
+
+        .diagram-arrow-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .diagram-details-box {
+            background-color: var(--bg-primary);
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1px dashed var(--border-color);
+            min-height: 80px;
+        }
+
+        /* 2.1 MENTAL AND PHYSICAL CARDS */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 768px) {
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .impact-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .impact-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .impact-card-title svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent-primary);
+        }
+
+        .impact-sublist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .impact-sublist li strong {
+            color: var(--text-primary);
+        }
+
+        /* STRATEJIK IK YÖNETİM MODELİ CSS DIAGRAM */
+        .ik-model-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .ik-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .ik-box {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .ik-box:hover {
+            border-color: var(--accent-secondary);
+            background-color: var(--accent-light-sec);
+            color: var(--accent-secondary);
+            transform: scale(1.02);
+        }
+
+        .ik-arrow-down {
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .ik-horizontal-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .ik-horizontal-flow .ik-arrow-side {
+            color: var(--accent-secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .ik-info-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            min-height: 80px;
+        }
+
+        /* 10 GOLD RECOMMENDATIONS AUDIT CHECKLIST */
+        .audit-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .audit-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .audit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: var(--bg-primary);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .audit-item:hover {
+            background-color: rgba(var(--accent-primary-rgb), 0.03);
+        }
+
+        .audit-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .audit-text {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .audit-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .audit-result-card {
+            border-top: 4px solid var(--accent-primary);
+            background-color: var(--bg-primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .audit-score-bar {
+            width: 100%;
+            height: 12px;
+            background-color: var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .audit-score-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent-primary);
+            transition: width 0.4s ease;
+        }
+
+        .audit-score-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        /* LIPT DIAGNOSTIC TEST WIDGET */
+        .quiz-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .quiz-intro {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-question-card {
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .quiz-q-num {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .quiz-q-text {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-primary);
+            background-color: rgba(var(--accent-primary-rgb), 0.02);
+        }
+
+        .quiz-option input[type="radio"] {
+            accent-color: var(--accent-primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .quiz-duration-card {
+            background-color: rgba(var(--accent-primary-rgb), 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .quiz-submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(var(--accent-primary-rgb), 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .quiz-submit-btn:hover {
+            background-color: #3b31d9;
+            transform: translateY(-1px);
+        }
+
+        .quiz-result-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .quiz-result-card-pop {
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 32px 24px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            animation: zoomIn 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .gauge-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 16px auto;
+            position: relative;
+        }
+
+        .gauge-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent-primary) 0deg, var(--border-color) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-inner {
+            width: 90px;
+            height: 90px;
+            background-color: var(--bg-secondary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .gauge-label {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .quiz-result-level {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .quiz-result-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .quiz-close-btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s ease;
+        }
+
+        .quiz-close-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* BIBLIOGRAPHY LIST */
+        .bib-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .bib-item {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            text-indent: -20px;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .bib-item em {
+            font-family: var(--font-heading);
+            font-weight: 500;
+        }
+
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 90;
+            transition: all 0.2s ease;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+        }
+
+        .scroll-top svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* MEDIA QUERIES FOR SCREEN SIZES */
+        @media (min-width: 768px) {
+            header {
+                padding: 16px 40px;
+            }
+            .header-brand h1 {
+                font-size: 1.35rem;
+            }
+            .bottom-nav {
+                display: none; /* Hide bottom nav on desktop */
+            }
+            .content-container {
+                padding: 40px 40px 80px 40px;
+            }
+            .scroll-top {
+                bottom: 30px; /* Adjust scroll top position on desktop */
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                display: none; /* Hide sidebar on mobile */
+            }
+            .content-container {
+                padding: 24px 16px 90px 16px;
+            }
+            h2.section-heading {
+                font-size: 1.5rem;
+            }
+            h3.subsection-heading {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sticky Header with Theme Toggle -->
+        <header>
+            <div class="header-brand">
+                <h1>Özlem Aydıngüneş</h1>
+                <span>Akademik Rapor ve Teşhis Rehberi</span>
+            </div>
+            
+            <button class="theme-toggle-btn" id="themeToggle" aria-label="Temayı Değiştir">
+                <!-- Moon icon (Light mode view) -->
+                <svg class="moon-icon" viewBox="0 0 24 24">
+                    <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.5-.1 1 .2 1.2.7.2.5 0 1.1-.4 1.4-2.8 1.9-4.3 5.4-3.7 8.8.7 3.8 3.9 6.8 7.7 7.2 3.1.3 6.1-1 7.8-3.4.3-.4.9-.6 1.4-.4.5.2.8.7.7 1.2-.9 4.7-5 8.3-9.8 8.3z"/>
+                </svg>
+                <!-- Sun icon (Dark mode view) -->
+                <svg class="sun-icon" viewBox="0 0 24 24">
+                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Layout Section -->
+        <div class="main-layout">
+            <!-- Sidebar Navigation (Desktop Only) -->
+            <aside class="sidebar">
+                <button class="nav-item active" data-target="kapak" onclick="switchSection('kapak')">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    Özet & Giriş
+                </button>
+                <button class="nav-item" data-target="teori" onclick="switchSection('teori')">
+                    <svg viewBox="0 0 24 24"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/></svg>
+                    Bölüm 1: Mobbing Teorisi
+                </button>
+                <button class="nav-item" data-target="etkiler" onclick="switchSection('etkiler')">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    Bölüm 2: Çalışana Etkiler
+                </button>
+                <button class="nav-item" data-target="ik" onclick="switchSection('ik')">
+                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    Bölüm 3: İKY Stratejileri
+                </button>
+                <button class="nav-item" data-target="teshis" onclick="switchSection('teshis')">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Mobbing Teşhis Testi
+                </button>
+            </aside>
+
+            <!-- Content Container -->
+            <main class="content-container">
+
+                <!-- SECTION 1: KAPAK & ÖZET -->
+                <section id="kapak" class="page-section active">
+                    <!-- Academic Cover Card -->
+                    <div class="cover-card">
+                        <div class="uni-header">
+                            <h2>T.C. İSTANBUL BEYKENT ÜNİVERSİTESİ</h2>
+                            <h3>MESLEK YÜKSEKOKULU</h3>
+                            <h3 style="font-size: 0.75rem; margin-top: 4px;">Yönetim ve Organizasyon Bölümü / İnsan Kaynakları Yönetimi Programı</h3>
+                        </div>
+                        
+                        <span class="thesis-tag">Yönlendirilmiş Çalışma Detaylı Analiz Metni</span>
+                        
+                        <h2 class="thesis-title">İŞYERİNDE MOBBİNGİN ÇALIŞANA ETKİSİ</h2>
+                        
+                        <div class="student-advisor-grid">
+                            <div class="meta-group">
+                                <span class="meta-label">Hazırlayan</span>
+                                <span class="meta-value">Özlem AYDINGÜNEŞ</span>
+                                <span class="meta-value" style="font-size:0.85rem; font-weight: normal; color:var(--text-secondary);">Öğrenci No: 2406011017</span>
+                            </div>
+                            <div class="meta-group">
+                                <span class="meta-label">Danışman</span>
+                                <span class="meta-value">Öğr. Gör. Emine Girdap Aktaş</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cover-footer">
+                            İstanbul, 2026
+                        </div>
+                    </div>
+
+                    <!-- YEMİN METNİ -->
+                    <h3 class="subsection-heading">Yemin Metni</h3>
+                    <div class="callout-box" style="font-style: italic;">
+                        "Yönlendirilmiş çalışması olarak sunduğum “İşyerinde Mobbingin Çalışana Etkisi” başlıklı çalışmamın, bilimsel ahlak ve geleneklere uygun şekilde tarafımdan yazıldığını, yararlandığım eserlerin tamamının kaynaklarda gösterildiğini ve çalışmanın içinde kullanıldıkları yerde yararlanılan eserlere atıf yapıldığını belirtir ve bunu onurumla doğrularım."
+                        <div style="text-align: right; margin-top: 10px; font-weight: 600; font-style: normal;">Özlem AYDINGÜNEŞ</div>
+                    </div>
+
+                    <!-- ÖZET -->
+                    <h2 class="section-heading" style="margin-top: 40px;">Özet</h2>
+                    <p class="academic-paragraph">
+                        Bu kapsamlı çalışmada, modern iş yaşamının ve örgütlerin en kronik ve yıkıcı problemlerinden biri olan, işyerinde psikolojik taciz yani <strong>mobbing</strong> olgusu derinlemesine incelenmiştir <span class="academic-citation">(Çobanoğlu, 2005, s. 42; Leymann, 1996, s. 170)</span>. Rekabetin küreselleştiği, iş yükünün arttığı ve örgütsel baskıların tavan yaptığı günümüz iş dünyasında, çalışanların maruz kaldığı psikolojik şiddet süreçleri sadece bireysel bir sağlık sorunu değil, aynı zamanda makro düzeyde bir örgütsel verimlilik problemidir <span class="academic-citation">(Acar, 2013; Şahin, 2014)</span>.
+                    </p>
+                    <p class="academic-paragraph">
+                        Çalışma temel olarak üç ana eksen üzerine inşa edilmiştir:
+                    </p>
+                    <ul class="styled-list">
+                        <li><strong>Birinci Bölümde;</strong> mobbing kavramının etimolojik ve terminolojik kökenleri, Latince ve İngilizce anlam bilimi, kavramın tarihsel süreçte biyoloji ve pedagojiden çalışma ekonomisine aktarılması ele alınmıştır. Heinz Leymann tarafından geliştirilen 5 aşamalı süreç ve 45 temel davranış modeli ile dikey ve yatay mobbing türleri analiz edilmiştir.</li>
+                        <li><strong>İkinci Bölümde;</strong> bu sistematik tacizin çalışanlar üzerindeki çok boyutlu etkileri araştırılmıştır. Mobbingin; bireyin psikolojik dengesi, anksiyete, tükenmişlik ve depresyon düzeyleri üzerindeki etkilerinin yanı sıra mide, kalp, kas ve dolaşım sistemindeki fizyolojik tahribatları somut verilerle açıklanmıştır. Ayrıca, mobbingin iş tatmini, motivasyon, örgütsel bağlılık, performans ve işten ayrılma niyeti üzerindeki direkt etkileri kurumsal tablolarla desteklenmiştir.</li>
+                        <li><strong>Üçüncü Bölümde ise;</strong> İnsan Kaynakları Yönetimi (İKY) mekanizmalarının bu süreçteki stratejik ve operasyonel rolü masaya yatırılmıştır. Mobbingin önlenmesi, kriz anında tarafsız soruşturma süreçlerinin işletilmesi ve mobbing sonrası dönemde mağdurun kuruma yeniden kazandırılması (rehabilitasyon) süreçlerinde İK profesyonellerinin uygulaması gereken stratejiler formüle edilmiştir.</li>
+                    </ul>
+                    <p class="academic-paragraph">
+                        <strong>Anahtar Kelimeler:</strong> Çalışan Sağlığı, İşyerinde Stres, Örgütsel Davranış, İnsan Kaynakları Yönetimi, Psikolojik Taciz.
+                    </p>
+
+                    <!-- GİRİŞ -->
+                    <h2 class="section-heading" style="margin-top: 40px;">Giriş</h2>
+                    <p class="academic-paragraph">
+                        Ekonomik pazarların sınır tanımayan bir rekabet yapısına bürünmesi, işletmeleri daha az kaynakla daha fazla çıktı üretmeye, yani yoğun bir verimlilik baskısına itmektedir <span class="academic-citation">(Şahin, 2014)</span>. Bu kurumsal baskı, hiyerarşik yapıların katılaşmasına ve yöneticiler ile çalışanlar arasında veya çalışanların kendi aralarında çatışma zeminlerinin doğmasına neden olmaktadır <span class="academic-citation">(Yavuz, 2007)</span>. İşte bu çatışmaların sağlıklı yönetilemediği durumlarda karşımıza çıkan en tehlikeli olgu mobbingdir <span class="academic-citation">(Cemaloğlu, 2007)</span>.
+                    </p>
+                    <p class="academic-paragraph">
+                        Mobbing; tesadüfi, anlık veya geçici bir tartışmayı ifade etmez. Aksine, belirli bir plan dahilinde, zamana yayılan, sistemli ve hedef alınan bireyin direncini kırarak onu sistemin dışına itmeyi amaçlayan bir psikolojik terördür <span class="academic-citation">(Leymann, 1996)</span>. Bu çalışmanın temel motivasyonu, işyerinde yaşanan bu gizli salgının perdesini aralamak, çalışana ve kuruma verdiği zararları bilimsel literatür ışığında ortaya koymak ve İnsan Kaynakları perspektifinden uygulanabilir çözüm mimarileri sunmaktır <span class="academic-citation">(Acar, 2013)</span>.
+                    </p>
+                </section>
+
+                <!-- SECTION 2: BÖLÜM 1 -->
+                <section id="teori" class="page-section">
+                    <h2 class="section-heading">Birinci Bölüm: Mobbing Kavramı, Tarihçesi, Evreleri ve Türleri</h2>
+                    
+                    <h3>1.1. Kavramsal Analiz ve Dilbilimsel Kökler</h3>
+                    <p class="academic-paragraph">
+                        Mobbing sözcüğü, etimolojik (köken bilimsel) olarak incelendiğinde Latince <strong>"mobile vulgus"</strong> kalıbına dayanmaktadır. Bu kalıp; durağan olmayan, kararsız, ne yapacağı belli olmayan, düzensiz ve hiyerarşiden yoksun kalabalıkları ya da çeteleri tanımlamak amacıyla kullanılmıştır. İngilizce literatürde bu kökten türeyen <strong>"mob"</strong> kelimesi, yasa dışı yollarla veya kaba kuvvetle güç gösterisinde bulunan, düzen karşıtı toplulukları ifade eder. Sözcüğün fiil formu olan <strong>"mobbing"</strong> ise; topluca bir kişinin üzerine çullanmak, rahatsız etmek, psikolojik abluka altına almak, sürekli huzursuzluk vermek ve zorbalık etmek anlamlarını taşır <span class="academic-citation">(Çobanoğlu, 2005, s. 42)</span>.
+                    </p>
+
+                    <!-- Interactive Etymology Map -->
+                    <div class="ety-container">
+                        <div class="ety-step">
+                            <div class="ety-lang">Latince</div>
+                            <div class="ety-term">Mobile Vulgus</div>
+                            <div class="ety-desc">Düzensiz, kararsız, ne yapacağı belirsiz kalabalık.</div>
+                        </div>
+                        <div class="ety-arrow">→</div>
+                        <div class="ety-step">
+                            <div class="ety-lang">İngilizce</div>
+                            <div class="ety-term">Mob / Mobbing</div>
+                            <div class="ety-desc">Topluca hücum etmek, abluka altına almak, zorbalık.</div>
+                        </div>
+                        <div class="ety-arrow">→</div>
+                        <div class="ety-step">
+                            <div class="ety-lang">Türkçe</div>
+                            <div class="ety-term">Yıldırma / Taciz</div>
+                            <div class="ety-desc">İşyerinde psikolojik terör ve sindirme süreci.</div>
+                        </div>
+                    </div>
+
+                    <p class="academic-paragraph">
+                        Türkçe literatürde mobbing kavramını tek bir sözcükle karşılamak oldukça güçtür. Bu nedenle araştırmacılar ve hukukçular bu olguyu tanımlarken şu ifadeleri tercih etmektedirler:
+                    </p>
+                    <ul class="styled-list">
+                        <li>İşyerinde Psikolojik Taciz</li>
+                        <li>Yıldırma ve Sindirme Süreci</li>
+                        <li>Duygusal Terör / Psikolojik Terör</li>
+                        <li>İşyeri Travması</li>
+                    </ul>
+
+                    <!-- Bullying vs Mobbing Comparison Card -->
+                    <h4 class="inner-heading">Bullying (Zorbalık) ve Mobbing Arasındaki Yapısal Farklar</h4>
+                    <p class="academic-paragraph">
+                        Literatürde sıklıkla birbirinin yerine kullanılan "Bullying" (Zorbalık) ile "Mobbing" kavramları arasında yapısal farklar mevcuttur <span class="academic-citation">(Çobanoğlu, 2005)</span>. Aşağıdaki karşılaştırma kartlarını inceleyebilirsiniz:
+                    </p>
+                    
+                    <div class="toggle-card-container">
+                        <div class="diff-card bullying">
+                            <div class="diff-card-header">
+                                <div class="diff-card-icon">👊</div>
+                                <div class="diff-card-title">Bullying (Zorbalık)</div>
+                            </div>
+                            <ul class="diff-card-list">
+                                <li>Fiziksel gücün ve kaba kuvvetin ön plandadır.</li>
+                                <li>Doğrudan tehdit, açık ve düzensiz saldırganlık içerir.</li>
+                                <li>Genellikle okul ortamlarında akran zorbalığı şeklinde görülür.</li>
+                                <li>Çatışmalar anlık, fevri ve açıkça görünür niteliktedir.</li>
+                            </ul>
+                        </div>
+                        <div class="diff-card mobbing">
+                            <div class="diff-card-header">
+                                <div class="diff-card-icon">👁️‍🗨️</div>
+                                <div class="diff-card-title">Mobbing (Yıldırma)</div>
+                            </div>
+                            <ul class="diff-card-list">
+                                <li>Açık fiziksel çatışma içermez; dolaylı ve sinsidir.</li>
+                                <li>Belirli bir amaçla zamana yayılan sistematik tutumlardır.</li>
+                                <li>İşyeri ve profesyonel organizasyonlarda ortaya çıkar.</li>
+                                <li>Zihinsel dengesini, özsaygısını ve mesleki yeterliliğini hedef alır.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>1.2. Mobbing Olgusunun Tarihsel Gelişimi</h3>
+                    <p class="academic-paragraph">
+                        Mobbingin akademik bir disiplin ve araştırma konusu haline gelmesi kronolojik olarak birkaç önemli evreye ayrılmaktadır:
+                    </p>
+                    <ul class="styled-list">
+                        <li><strong>19. Yüzyıl (Biyolojik Evre):</strong> Terim ilk kez biyologlar tarafından, kendi yaşam alanlarını veya yuvalarını korumak isteyen küçük kuş topluluklarının, kendilerinden çok daha büyük bir yırtıcıya (örneğin bir şahine veya baykuşa) karşı topluca uçuşarak sergiledikleri organize savunma ve püskürtme davranışını tanımlamak için kullanılmıştır <span class="academic-citation">(Solmuş, 2005, s. 6)</span>.</li>
+                        <li><strong>1960'lar (Etolojik Evre):</strong> Avusturyalı ünlü bilim insanı Konrad Lorenz, hayvanlar üzerindeki gözlemlerini genişleterek, benzer türlerin kendi içlerindeki grup içi şiddeti ve dışlama mekanizmalarını bilimsel olarak formüle etmiştir <span class="academic-citation">(Lorenz, 1966)</span>.</li>
+                        <li><strong>1972 (Pedagojik Evre):</strong> İsveçli araştırmacı Peter Paul Heinemann, çocukların okul ortamlarında, kendilerinden farklı olan (ırk, fiziksel görünüş, konuşma tarzı vb.) tek bir çocuğa karşı grup halinde uyguladıkları dışlama ve şiddet eylemlerini incelemiş ve <em>"Mobbing: Children's Group Violence"</em> (Mobbing: Çocukların Grup Şiddeti) adlı çığır açan çalışmasını yayımlamıştır <span class="academic-citation">(Heinemann, 1972)</span>.</li>
+                        <li><strong>1976 (Endüstriyel Sosyoloji Evresi):</strong> Amerikalı antropolog ve psikiyatri uzmanı Carroll Brodsky, mobbingi ilk kez modern çalışma hayatının sınırları içine taşımıştır. <em>"The Harassed Worker"</em> (Taciz Edilmiş Çalışan) adlı eserinde Brodsky; işçilerin amirleri veya meslektaşları tarafından nasıl sistemli bir yıpratma, baskılama ve adeta psikolojik işkence sürecine maruz bırakıldıklarını klinik vakalarla ortaya koymuştur <span class="academic-citation">(Brodsky, 1976)</span>.</li>
+                        <li><strong>1980'ler (Klinik ve Örgütsel Evre):</strong> İsveçli endüstri psikoloğu Dr. Heinz Leymann, mobbingi ilk kez tamamen sistematik, ampirik ve istatistiksel bir araştırma konusu haline getirmiştir. Leymann, işyerindeki bu psikolojik şiddeti "Mobbing" olarak adlandırarak, kurbanların tıpkı savaş gazileri gibi Travma Sonrası Stres Bozukluğu (TSSB) yaşadıklarını kanıtlamıştır <span class="academic-citation">(Leymann, 1996, s. 170)</span>.</li>
+                    </ul>
+
+                    <h3>1.3. Leymann’ın Psikolojik Terör Envanteri ve Mobbing Aşamaları</h3>
+                    <p class="academic-paragraph">
+                        Heinz Leymann, mobbing davranışlarını analiz etmek amacıyla <strong>LIPT</strong> (<em>Leymann Inventory of Psychological Terrorization</em> - Leymann Psikolojik Terör Envanteri) modelini geliştirmiştir <span class="academic-citation">(Leymann, 1996)</span>. Bu envanter, 5 ana kategori altında toplanan 45 spesifik taciz davranışından oluşmaktadır. Leymann’a göre bir sürecin mobbing sayılabilmesi için bu davranışların <strong>en az haftada bir kez</strong> ve <strong>en az altı ay boyunca</strong> tekrarlanması gerekir.
+                    </p>
+
+                    <!-- Interactive Timeline/Stepper of the 5 Stages -->
+                    <div class="stepper-container">
+                        <div class="stepper-nav">
+                            <div class="stepper-line"></div>
+                            <div class="step-wrapper active" onclick="activateStep(1)">
+                                <div class="step-trigger">1</div>
+                                <span>İletişim</span>
+                            </div>
+                            <div class="step-wrapper" onclick="activateStep(2)">
+                                <div class="step-trigger">2</div>
+                                <span>Sosyal</span>
+                            </div>
+                            <div class="step-wrapper" onclick="activateStep(3)">
+                                <div class="step-trigger">3</div>
+                                <span>İtibar</span>
+                            </div>
+                            <div class="step-wrapper" onclick="activateStep(4)">
+                                <div class="step-trigger">4</div>
+                                <span>Meslek</span>
+                            </div>
+                            <div class="step-wrapper" onclick="activateStep(5)">
+                                <div class="step-trigger">5</div>
+                                <span>Dışlama</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1 Content -->
+                        <div id="step-content-1" class="step-content active">
+                            <span class="step-badge">1. Aşama</span>
+                            <h4 class="step-detail-title">Kendini Gösterme ve İletişim Kanallarına Saldırı</h4>
+                            <p class="step-detail-desc">
+                                Bu evre mobbingin başlangıç seviyesidir ve genellikle kurbanın mesleki veya kişisel olarak görünürlüğünü engellemeyi amaçlar. Mağdurun sözü yöneticileri veya iş arkadaşları tarafından sürekli olarak kesilir. Kendini ifade etme, fikir üretme ve projelere dahil olma kanalları tamamen kapatılır. Sözel tehditler, gözdağı veren e-postalar veya yazılı mesajlar gönderilir.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 Content -->
+                        <div id="step-content-2" class="step-content">
+                            <span class="step-badge">2. Aşama</span>
+                            <h4 class="step-detail-title">Sosyal Münasebetlere ve İlişki Ağlarına Saldırı</h4>
+                            <p class="step-detail-desc">
+                                Bu aşamada amaç, kurbanı örgüt içinde tamamen yalnızlaştırmak, adeta bir "hayalet" haline getirmektir. Mağdurla hiç kimse konuşmaz, odasına girildiğinde iletişim kesilir. Çalışma masası veya ofisi diğer çalışanlardan uzak, izole bir köşeye taşınır. İş arkadaşlarına, mağdurla konuşmamaları yönünde gizli veya açık baskılar yapılır.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 Content -->
+                        <div id="step-content-3" class="step-content">
+                            <span class="step-badge">3. Aşama</span>
+                            <h4 class="step-detail-title">Kişisel İtibara ve Saygınlığa Saldırı</h4>
+                            <p class="step-detail-desc">
+                                Bireyin iş kimliğinin ötesinde, doğrudan insanlık onuru, karakteri ve özel hayatı hedef alınır. Arkasından asılsız dedikodular üretilir, iftiralar atılır. Mağdurun yürüyüşü, ses tonu, jest ve mimikleri taklit edilerek alay konusu yapılır. Dini inançları, siyasi görüşleri veya milliyeti sürekli olarak aşağılanır. Akıl sağlığının yerinde olmadığı imasında bulunulur.
+                            </p>
+                        </div>
+
+                        <!-- Step 4 Content -->
+                        <div id="step-content-4" class="step-content">
+                            <span class="step-badge">4. Aşama</span>
+                            <h4 class="step-detail-title">Kalite ve Yaşam Durumuna Saldırı (Damgalanma)</h4>
+                            <p class="step-detail-desc">
+                                Bu evrede kurbanın mesleki gücü elinden alınır ve sistemli olarak başarısızlığa sürüklenir. Eğitimine ve uzmanlığına tamamen ters, anlamsız, rutin ve angarya işler verilir. Ya da tam aksine, kapasitesinin çok üzerinde, imkansız teslim süreleri olan aşırı iş yükleri bindirilerek hata yapması zeminlenir. Ağır stres nedeniyle tıbbi rapor veya psikolojik destek alan mağdur, "psikopat" veya "çalışamaz" olarak damgalanır.
+                            </p>
+                        </div>
+
+                        <!-- Step 5 Content -->
+                        <div id="step-content-5" class="step-content">
+                            <span class="step-badge">5. Aşama</span>
+                            <h4 class="step-detail-title">İş Yerinden Tamamen Uzaklaştırılma</h4>
+                            <p class="step-detail-desc">
+                                Mobbingin son ve ölümcül evresidir. Psikolojik ve fiziksel olarak tamamen çöken mağdur, bu cehennemvari ortamdan kurtulmak için ya erken emekliliğini ister ya da hiçbir hak iddia edemeden istifa eder. Direnmeye çalışan bireyler için ise yönetim, mağdurun damgalanmış kimliğini öne sürerek iş akdini tek taraflı olarak fesheder.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="inner-heading">Björkqvist’in 3 Aşamalı Süreç Modeli</h4>
+                    <p class="academic-paragraph">
+                        Björkqvist ise mobbingin ortaya çıkışında üç aşamalı bir süreç yaşandığını ifade etmektedir <span class="academic-citation">(Yavuz, 2007, s. 39)</span>. İlk aşamada, mağduru küçük düşürmek ve yıpratmak amacıyla <strong>dolaylı yöntemler</strong> kullanılmakta (örneğin arkasından konuşma); ikinci aşamada saldırılar daha <strong>açık hale gelmekte</strong> ve mağdur sosyal ortamlardan dışlanmakta; son aşamada ise saldırıların sıklığı ve şiddeti artarak mağdur ruhsal açıdan sorunlu olmakla itham edilmekte ve tehdit edilmektedir.
+                    </p>
+
+                    <h3>1.4. Yönetsel Boyutlarına Göre Mobbing Türleri</h3>
+                    <p class="academic-paragraph">
+                        Mobbing eyleminin örgüt hiyerarşisi içindeki akış yönüne göre üç temel türü bulunmaktadır:
+                    </p>
+
+                    <!-- Interactive Diagram -->
+                    <div class="diagram-container">
+                        <div class="diagram-visual">
+                            <div class="diagram-node" onclick="showDiagramDetail('ust')">Yönetici / Üst Yönetim</div>
+                            <div class="diagram-arrow-group">
+                                <span>▲ Yukarıdan Aşağıya (Dikey)</span>
+                                <span>▼ Aşağıdan Yukarıya (Dikey)</span>
+                            </div>
+                            <div class="diagram-node" onclick="showDiagramDetail('ast')">Çalışanlar (Astlar)</div>
+                            <div style="margin: 10px 0; color: var(--border-color);">───────────────</div>
+                            <div style="display: flex; gap: 12px; width: 100%; justify-content: center;">
+                                <div class="diagram-node" style="max-width: 130px;" onclick="showDiagramDetail('yatay')">Eş Statü</div>
+                                <div class="diagram-arrow-group" style="flex-direction: row; align-items: center;">
+                                    <span>◀ Yatay ▶</span>
+                                </div>
+                                <div class="diagram-node" style="max-width: 130px;" onclick="showDiagramDetail('yatay')">Eş Statü</div>
+                            </div>
+                        </div>
+                        <div class="diagram-details-box" id="diagramDetails">
+                            Yukarıdaki diyagram öğelerine tıklayarak mobbing türlerinin detaylarını ve tetikleyicilerini inceleyebilirsiniz.
+                        </div>
+                    </div>
+
+                    <!-- Leymann's 45 Behaviors Directory with Instant Search -->
+                    <h3 class="subsection-heading">LIPT: 45 Temel Mobbing Davranışı Dizini</h3>
+                    <p class="academic-paragraph">
+                        Heinz Leymann'ın tanımladığı 45 temel mobbing davranışını aşağıdaki kutudan aratabilir veya kategorileri genişleterek inceleyebilirsiniz.
+                    </p>
+
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon-svg" viewBox="0 0 24 24">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                            <input type="text" class="search-input" id="behaviorSearch" placeholder="Kelimeye göre filtrele (örn: dedikodu, tehdit, iş)..." oninput="filterBehaviors()">
+                        </div>
+
+                        <div class="behaviors-accordion" id="behaviorsAccordion">
+                            <!-- Category 1 -->
+                            <div class="beh-category-card" id="cat-1">
+                                <div class="beh-category-header" onclick="toggleAccordion('cat-1')">
+                                    <div class="beh-category-title-wrap">
+                                        <span class="beh-category-num">Kategori 1</span>
+                                        <span class="beh-category-title">İletişim ve Kendini Gösterme Kanallarına Saldırı</span>
+                                    </div>
+                                    <span class="beh-category-count">10 Davranış</span>
+                                </div>
+                                <div class="beh-category-content">
+                                    <ul class="beh-list">
+                                        <li class="beh-item">Sözünüz amirleriniz tarafından sürekli kesilir.</li>
+                                        <li class="beh-item">Sözünüz çalışma arkadaşlarınız tarafından sürekli kesilir.</li>
+                                        <li class="beh-item">Kendinizi gösterme ve ifade etme kanalları kısıtlanır.</li>
+                                        <li class="beh-item">Sık sık yüksek sesle azarlanır ve size bağırılır.</li>
+                                        <li class="beh-item">Yaptığınız işler sürekli ve acımasızca eleştirilir.</li>
+                                        <li class="beh-item">Özel hayatınız sürekli eleştiri konusu haline getirilir.</li>
+                                        <li class="beh-item">Telefonla veya dijital yollarla sürekli taciz edilirsiniz.</li>
+                                        <li class="beh-item">Sözlü veya yazılı tehditler alırsınız.</li>
+                                        <li class="beh-item">Küçümseyici hareketler veya mimiklerle iletişim reddedilir.</li>
+                                        <li class="beh-item">İletişim kurma istekleriniz tamamen göz ardı edilir.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Category 2 -->
+                            <div class="beh-category-card" id="cat-2">
+                                <div class="beh-category-header" onclick="toggleAccordion('cat-2')">
+                                    <div class="beh-category-title-wrap">
+                                        <span class="beh-category-num">Kategori 2</span>
+                                        <span class="beh-category-title">Sosyal İlişkilere ve Örgütsel Ağlara Saldırı</span>
+                                    </div>
+                                    <span class="beh-category-count">5 Davranış</span>
+                                </div>
+                                <div class="beh-category-content">
+                                    <ul class="beh-list">
+                                        <li class="beh-item">İş arkadaşlarınız veya yöneticiniz sizinle konuşmayı keser.</li>
+                                        <li class="beh-item">Sorularınıza soğuk ve tek heceli yanıtlar alırsınız.</li>
+                                        <li class="beh-item">Ofisteki çalışma masanız diğerlerinden izole bir yere taşınır.</li>
+                                        <li class="beh-item">İş arkadaşlarınıza sizinle konuşmamaları yönünde baskı yapılır.</li>
+                                        <li class="beh-item">Sosyal etkinliklerden ve toplantılardan tamamen dışlanırsınız.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Category 3 -->
+                            <div class="beh-category-card" id="cat-3">
+                                <div class="beh-category-header" onclick="toggleAccordion('cat-3')">
+                                    <div class="beh-category-title-wrap">
+                                        <span class="beh-category-num">Kategori 3</span>
+                                        <span class="beh-category-title">Kişisel İtibara ve Saygınlığa Saldırı</span>
+                                    </div>
+                                    <span class="beh-category-count">15 Davranış</span>
+                                </div>
+                                <div class="beh-category-content">
+                                    <ul class="beh-list">
+                                        <li class="beh-item">Arkanızdan asılsız dedikodular yayılır ve iftiralar atılır.</li>
+                                        <li class="beh-item">Yürüyüşünüz, ses tonunuz veya fiziksel hareketleriniz taklit edilir.</li>
+                                        <li class="beh-item">Sahip olduğunuz bir engel durumu veya fiziksel kusur alay konusu yapılır.</li>
+                                        <li class="beh-item">Dini inançlarınız, siyasi görüşleriniz sürekli aşağılanır.</li>
+                                        <li class="beh-item">Özel hayatınız hakkında alaycı dedikodular üretilir.</li>
+                                        <li class="beh-item">Akıl sağlığınızın yerinde olmadığı iması yapılır.</li>
+                                        <li class="beh-item">Psikiyatrik tedavi görmeniz gerektiği yönünde baskı kurulur.</li>
+                                        <li class="beh-item">Küçültücü, aşağılayıcı lakaplarla hitap edilir.</li>
+                                        <li class="beh-item">Cinsel çağrışım içeren imalar ve tacizlere maruz kalırsınız.</li>
+                                        <li class="beh-item">Aldığınız kararlar ve mesleki yeterliliğiniz sürekli sorgulanır.</li>
+                                        <li class="beh-item">Özgüveninizi tamamen bitirecek niteliksiz işlere zorlanırsınız.</li>
+                                        <li class="beh-item">Harcanan emeklerin değersiz olduğu söylenir.</li>
+                                        <li class="beh-item">Şirket içinde saygınlığınızı zedeleyecek yalanlar söylenir.</li>
+                                        <li class="beh-item">Milliyetiniz veya memleketiniz alay konusu yapılır.</li>
+                                        <li class="beh-item">Çevrenizdekiler size değersiz bir nesne gibi davranır.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Category 4 -->
+                            <div class="beh-category-card" id="cat-4">
+                                <div class="beh-category-header" onclick="toggleAccordion('cat-4')">
+                                    <div class="beh-category-title-wrap">
+                                        <span class="beh-category-num">Kategori 4</span>
+                                        <span class="beh-category-title">Mesleki Konum ve Yaşam Kalitesine Saldırı</span>
+                                    </div>
+                                    <span class="beh-category-count">7 Davranış</span>
+                                </div>
+                                <div class="beh-category-content">
+                                    <ul class="beh-list">
+                                        <li class="beh-item">Eğitim ve uzmanlığınıza tamamen ters, anlamsız angarya işler verilir.</li>
+                                        <li class="beh-item">Hiçbir iş verilmeyerek atıl durumda bırakılırsınız (sessiz istifa baskısı).</li>
+                                        <li class="beh-item">Kapasitenizin çok üzerinde, teslim süresi imkansız işler yüklenir.</li>
+                                        <li class="beh-item">Önemli kararların alındığı süreçlerden tamamen dışlanırsınız.</li>
+                                        <li class="beh-item">Yetki ve sorumluluk alanlarınız haksız yere daraltılır.</li>
+                                        <li class="beh-item">Hata yapmanız için bilerek eksik veya yanlış bilgi verilir.</li>
+                                        <li class="beh-item">Finansal haklarınız veya terfileriniz kasıtlı olarak engellenir.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Category 5 -->
+                            <div class="beh-category-card" id="cat-5">
+                                <div class="beh-category-header" onclick="toggleAccordion('cat-5')">
+                                    <div class="beh-category-title-wrap">
+                                        <span class="beh-category-num">Kategori 5</span>
+                                        <span class="beh-category-title">Doğrudan Sağlığa ve Yaşama Yönelik Saldırılar</span>
+                                    </div>
+                                    <span class="beh-category-count">8 Davranış</span>
+                                </div>
+                                <div class="beh-category-content">
+                                    <ul class="beh-list">
+                                        <li class="beh-item">Fiziksel olarak ağır ve sağlığa zararlı işleri yapmaya zorlanırsınız.</li>
+                                        <li class="beh-item">Fiziksel şiddet uygulamakla tehdit edilirsiniz.</li>
+                                        <li class="beh-item">Doğrudan fiziksel şiddete veya tacize maruz kalırsınız.</li>
+                                        <li class="beh-item">İşyerinde veya dışarıda fiziksel olarak taciz edilirsiniz.</li>
+                                        <li class="beh-item">İşyerinde psikolojik veya fiziksel hasar almanız zeminlenir.</li>
+                                        <li class="beh-item">Maddi olarak zarara uğratılacak eylemler yapılır.</li>
+                                        <li class="beh-item">Özel yaşamınızda veya evinizde taciz edici aramalar alırsınız.</li>
+                                        <li class="beh-item">Psikolojik veya fiziksel direncinizi kırmak için sürekli baskı kurulur.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: BÖLÜM 2 -->
+                <section id="etkiler" class="page-section">
+                    <h2 class="section-heading">İkinci Bölüm: Mobbingin Çalışan Üzerindeki Çok Boyutlu Etkileri</h2>
+                    
+                    <h3>2.1. Psikolojik ve Ruhsal Sağlık Üzerindeki Yıkımlar</h3>
+                    <p class="academic-paragraph">
+                        İşyerinde sistematik olarak aşağılanan, değersizleştirilen ve yok sayılan bir insanın ruhsal yapısı ağır bir darbe alır. Mobbingin yarattığı psikolojik deformasyonlar şu şekildedir <span class="academic-citation">(Tınaz, 2011, s. 94)</span>:
+                    </p>
+                    
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <div class="impact-card-title">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                Bilişsel ve Zihinsel Yıkım
+                            </div>
+                            <ul class="impact-sublist">
+                                <li><strong>Kronik Anksiyete:</strong> "Bugün başıma ne gelecek?" korkusuyla yaşama.</li>
+                                <li><strong>Bilişsel Bozulma:</strong> Ciddi dikkat eksikliği, unutkanlık ve karar verme güçlüğü.</li>
+                                <li><strong>Tükenmişlik (Burnout):</strong> Duygusal ve zihinsel enerjinin tamamen tükenmesi.</li>
+                            </ul>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-card-title">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                Duygusal ve Klinik Yıkım
+                            </div>
+                            <ul class="impact-sublist">
+                                <li><strong>Depresyon:</strong> Mutsuzluk, derin umutsuzluk ve yalnızlığa gömülme.</li>
+                                <li><strong>TSSB:</strong> İşyeri ortamını hatırlatan nesnelerle tetiklenen panik ataklar.</li>
+                                <li><strong>İntihar Eğilimi:</strong> İleri derece kontrolsüz vakalarda klinik yaşamdan vazgeçme.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>2.2. Fiziksel ve Psikosomatik Sağlık Üzerindeki Yıkımlar</h3>
+                    <p class="academic-paragraph">
+                        İnsan zihni ile bedeni bir bütündür. Yoğun psikolojik baskı altında beyin, sürekli olarak "savaş veya kaç" emri vererek kortizol ve adrenalin hormonlarını salgılar. Bu hormonların vücutta sürekli yüksek seviyede kalması, fiziksel sağlığı doğrudan sabote eder <span class="academic-citation">(Gökçe, 2008, s. 58; Cemaloğlu, 2007)</span>.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>Biyolojik Sistem</th>
+                                    <th>Fiziksel Belirti ve Klinik Sonuçlar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nörolojik Sistem</strong></td>
+                                    <td>Kronik migren, gerilim tipi şiddetli baş ağrıları, vücut genelinde aşırı halsizlik ve bitkinlik.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Uyku Düzeni</strong></td>
+                                    <td>İnsomnia (uykuya dalamama), kabuslarla sık sık uyanma, kalitesiz uyku nedeniyle gün boyu reflekslerde yavaşlama ve iş kazası riskinde artış.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sindirim Sistemi</strong></td>
+                                    <td>Stres hormonlarının mide asidini artırması sonucu oluşan kronik gastrit, mide ülseri, spastik kolon (bağırsak sendromu), iştahsızlık veya strese bağlı aşırı yeme bozuklukları.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kardiyovasküler</strong></td>
+                                    <td>Kronik yüksek tansiyon (hipertansiyon), ani kalp çarpıntıları, ritim bozuklukları (aritmi) ve uzun vadede kalp krizi geçirme riskinin katlanması.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kas-İskelet Sistemi</strong></td>
+                                    <td>Vücudun sürekli alarm durumunda kalmasından dolayı kasların gevşeyememesi; buna bağlı kronik boyun, sırt ve bel fıtığı ağrıları.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2.3. Çalışan Performansı ve Verimlilik Eğrisi Üzerindeki Etkiler</h3>
+                    <p class="academic-paragraph">
+                        Mobbinge maruz kalan bir çalışandan yüksek performans beklemek rasyonel değildir. Sürekli hata bulma odaklı bir yönetim modeli altında çalışan birey, risk almaktan kaçınır, inovatif fikir üretemez ve tamamen pasif, mekanik bir çalışma tarzına bürünür <span class="academic-citation">(Baykal, 2005)</span>.
+                    </p>
+
+                    <h4 style="text-align: center; font-size: 0.95rem; margin-top: 20px;">Tablo 1: Mobbing Davranışlarının Performans ve Örgütsel Çıktı Analizi</h4>
+                    <div class="table-responsive">
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>Uygulanan Mobbing</th>
+                                    <th>Çalışan Üzerindeki Psikolojik Etkisi</th>
+                                    <th>Somut Performans Sonucu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Sürekli Haksız Eleştiri</strong></td>
+                                    <td>Ağır özgüven ve inanç kaybı</td>
+                                    <td>İş kalitesinde ve veriminde dramatik düşüş</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dışlama, Yok Sayma</strong></td>
+                                    <td>Motivasyonun sıfırlanması</td>
+                                    <td>İşe karşı isteksizlik, görevleri geciktirme</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Aşağılama, Hakaret</strong></td>
+                                    <td>Yoğun kaygı, stres ve panik</td>
+                                    <td>Dikkat eksikliği, operasyonel hatalar</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kapasite Üstü Aşırı İş Yükü</strong></td>
+                                    <td>Fiziksel ve zihinsel tükenmişlik</td>
+                                    <td>Hata ve kaza oranlarında geometrik artış</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sürekli Tehdit ve Baskı</strong></td>
+                                    <td>Korku, güvensizlik ve sinme</td>
+                                    <td>Karar verme güçlüğü, süreçlerin kilitlenmesi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2.4. İş Tatmini, Örgütsel Bağlılık ve İşten Ayrılma İlişkisi</h3>
+                    <p class="academic-paragraph">
+                        <strong>İş Tatmini (Job Satisfaction):</strong> Bir çalışanın işinden, çalışma ortamından ve iş ilişkilerinden aldığı doyum seviyesidir. Mobbing, adaletsiz ve zehirli bir iklim yaratarak iş tatminini tamamen yok eder. İş tatmini olmayan çalışan, kuruma sadece fiziksel olarak gelir, zihnen bağlarını koparır <span class="academic-citation">(Aydın ve Öcel, 2009, s. 98)</span>.
+                    </p>
+                    <p class="academic-paragraph">
+                        <strong>Örgütsel Bağlılık (Organizational Commitment):</strong> Çalışanın kurumuyla özdeşleşmesi, onun amaçlarına hizmet etmek için sadakat duymasıdır. Uzun süreli mobbing süreçleri çalışanların kuruma olan <em>duygusal bağlılığını</em> sıfıra indirir. Kurumuna güvenmeyen, değer görmediğini bilen bir personelin örgütsel bağlılığı yıkılır <span class="academic-citation">(Balay, 2000, s. 52)</span>.
+                    </p>
+                    <p class="academic-paragraph">
+                        <strong>İşten Ayrılma Niyeti (Turnover Intention):</strong> Mobbing, işletmeler için çok ağır gizli maliyetler doğurur: Yüksek personel devir hızı (Turnover Rate) nedeniyle deneyimli personeller kaybedilir. Bu personellerin yerine yeni işe alım ve uyum (oryantasyon) maliyetleri ile kurumsal itibar kaybı (employer branding) gibi ciddi zaman ve para kayıpları ortaya çıkar <span class="academic-citation">(Avcı ve Kaya, 2010, s. 141)</span>.
+                    </p>
+                </section>
+
+                <!-- SECTION 4: BÖLÜM 3 -->
+                <section id="ik" class="page-section">
+                    <h2 class="section-heading">Üçüncü Bölüm: Mobbing Sürecinde İnsan Kaynakları Yönetiminin Stratejik Rolü</h2>
+                    
+                    <h3>3.1. İKY ve Mobbing Arasındaki Yapısal İlişki</h3>
+                    <p class="academic-paragraph">
+                        İnsan Kaynakları Yönetimi (İKY), sadece bordro hazırlayan veya işe alım yapan mekanik bir departman değildir. Stratejik İKY, işletmenin en değerli sermayesi olan insan kaynağının psikolojik güvenliğini, sağlığını, motivasyonunu ve adil bir ortamda çalışmasını garanti altına alan kurumsal güvencedir <span class="academic-citation">(Yıldırım, 2012, s. 35)</span>.
+                    </p>
+                    <p class="academic-paragraph">
+                        Eğer bir kurumda İK uygulamaları zayıfsa; performans değerlendirme sistemleri sübjektif ve adaletsizse, ödül ve terfi mekanizmaları kayırmacılığa (nepotizm) dayanıyorsa, o kurumda mobbingin yeşermesi kaçınılmazdır. İK’nın temel varlık sebebi, gücü elinde bulunduran yöneticilerin bu gücü kötüye kullanmasını engelleyecek denetim mekanizmalarını kurmaktır <span class="academic-citation">(Tutar, 2016, s. 88)</span>.
+                    </p>
+
+                    <h3>3.2. Mobbingle Mücadelede İK Operasyonel Uygulamaları</h3>
+                    <p class="academic-paragraph">
+                        İnsan Kaynakları birimi, mobbinge karşı hem önleyici (proaktif) hem de düzeltici (reaktif) stratejileri eş zamanlı yürütmek zorundadır <span class="academic-citation">(Acar, 2013, s. 164)</span>.
+                    </p>
+                    <ul class="styled-list">
+                        <li><strong>Proaktif (Önleyici) Stratejiler:</strong> Etik kodların (Code of Conduct) belirlenmesi ve tüm çalışanlara imzalatılması; gizli ve anonim şikayet/bildirim mekanizmaları (anonim ihbar hatları, dijital bildirim sistemleri) kurulması; yılda en az iki kez yapılan 360 derece performans değerlendirmeleri ve örgütsel memnuniyet anketleri ile departmanlardaki huzursuzlukların ve riskli yöneticilerin erken tespiti.</li>
+                        <li><strong>Reaktif (Düzeltici) Stratejiler:</strong> Şikayet durumunda objektif bir soruşturma komisyonu kurulması ve unvandan bağımsız gizli soruşturma yürütülmesi; mobbing kanıtlanırsa "sıfır tolerans" ilkesi gereği kınama, görev yeri değişikliği, rütbe tenzili veya iş akdinin tazminatsız feshi gibi disiplin cezalarının kararlılıkla uygulanması.</li>
+                    </ul>
+
+                    <!-- Clickable Strategic HR Model Diagram -->
+                    <h3>3.3. Stratejik Plana Uyumlu İK Yönetim Modeli</h3>
+                    <p class="academic-paragraph">
+                        Mobbingle mücadele, tek başına bir departmanın işi değil, işletmenin tepe stratejisiyle entegre bir yönetim modelinin parçası olmalıdır. Aşağıdaki diyagram kutularına tıklayarak bileşenlerin mobbingle mücadeledeki detaylarını okuyabilirsiniz.
+                    </p>
+
+                    <div class="ik-model-container">
+                        <div class="ik-grid">
+                            <div class="ik-box" onclick="showIkDetail('strateji')">İş Stratejisi</div>
+                            <div class="ik-arrow-down">▼</div>
+                            <div class="ik-box" style="background-color: var(--accent-light-sec); border-color: var(--accent-secondary); color: var(--accent-secondary);" onclick="showIkDetail('ik')">Stratejik İK Yönetimi</div>
+                            <div class="ik-arrow-down">▼</div>
+                            <div class="ik-box" onclick="showIkDetail('liderlik')">Liderlik Gelişimi & Adil Ödüllendirme</div>
+                            <div class="ik-arrow-down">▼</div>
+                            <div class="ik-box" onclick="showIkDetail('org')">Organizasyon (İnsan, Kültür & Uyum)</div>
+                            <div class="ik-arrow-down">▼</div>
+                            <div class="ik-box" style="background-color: var(--accent-light); border-color: var(--accent-primary); color: var(--accent-primary);" onclick="showIkDetail('sonuc')">İş Sonuçları (Verimlilik & Sağlık)</div>
+                        </div>
+                        <div class="ik-info-box" id="ikInfoBox">
+                            (Kaynak: Acar, 2013, İnsan Kaynakları Yönetimi kitabından uyarlanmıştır) <br>
+                            Diyagramdaki stratejik aşamalardan birine tıklayarak kurumsal entegrasyon açıklamasını görüntüleyebilirsiniz.
+                        </div>
+                    </div>
+
+                    <h3>3.4. Mobbing Sonrası İyileştirme ve Rehabilitasyon Süreci</h3>
+                    <p class="academic-paragraph">
+                        Mobbing vakası çözüldükten sonra İK'nın görevi bitmez. Mağdur üzerinde bırakılan psikolojik ve mesleki hasarların tamir edilmesi gerekir. Şirket bünyesinde ücretsiz rehabilitasyon ve danışmanlık hizmeti sunulmalı, esnek iş yükü planlaması yapılmalı ve ekip içi ilişkileri düzeltmek için sosyal faaliyetler düzenlenmelidir <span class="academic-citation">(Aydın, 2016, s. 135; Polatcı ve Kaya, 2015, s. 61)</span>.
+                    </p>
+
+                    <h4 style="text-align: center; font-size: 0.95rem; margin-top: 20px;">Tablo 2: Mobbing Sonrası İyileştirme Sürecinde İK Faaliyetleri</h4>
+                    <div class="table-responsive">
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>İK Faaliyet Grubu</th>
+                                    <th>Faaliyetin Kurumsal Amacı</th>
+                                    <th>Çalışan Üzerindeki Etkisi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Soruşturma ve Disiplin</strong></td>
+                                    <td>Örgütsel adaletin net sağlanması</td>
+                                    <td>Kuruma ve adalete güven duygusunun artması</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Psikolojik Danışmanlık</strong></td>
+                                    <td>Ruhsal ve zihinsel iyileşmeyi destekleme</td>
+                                    <td>Travmatik kaygı, korku ve stres seviyesinde azalma</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Farkındalık ve Eğitim</strong></td>
+                                    <td>Ortak bilinç ve etik kültür oluşturma</td>
+                                    <td>Saygılı ve sağlıklı bir iletişim ortamının doğması</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Görev Düzenlemeleri</strong></td>
+                                    <td>Çalışma koşullarını insani seviyeye çekme</td>
+                                    <td>Mesleki motivasyon ve işe devam isteğinin yükselmesi</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ekip Çalışması Etkinlikleri</strong></td>
+                                    <td>Zedelenen güven bağlarını yeniden inşa etme</td>
+                                    <td>Örgütsel uyumun, aidiyet ve sadakatin artması</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Takdir ve Ödüllendirme</strong></td>
+                                    <td>Başarıyı somut olarak destekleme</td>
+                                    <td>Yitirilen özgüven ve mesleki kimliğin kazanılması</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 10 Gold Recommendations Audit Checklist -->
+                    <h3>3.5. Kurumlara Yönelik 10 Altın Stratejik Öneri</h3>
+                    <p class="academic-paragraph">
+                        Tepe yönetimlerin ve İK direktörlüklerinin iş yerlerinde mobbingin tamamen kökünü kazımak için uygulaması gereken stratejiler aşağıda sıralanmıştır.
+                    </p>
+                    <div class="audit-container">
+                        <h4 class="inner-heading">İşyeri Mobbing Koruma Denetimi</h4>
+                        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom: 12px;">
+                            Çalıştığınız kurumun uyguladığı maddeleri işaretleyerek kurumunuzun "Mobbing Güvenlik Skorunu" hesaplayın.
+                        </p>
+                        <ul class="audit-list">
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>1. Sıfır Tolerans Politikası Bildirgesi</strong>
+                                    CEO imzalı, unvanı ne olursa olsun mobbing uygulayanın sistem dışı bırakılacağı deklarasyonu.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>2. Şeffaf ve Çok Kanallı İletişim Mimarisi</strong>
+                                    Misillemeye uğrama korkusu olmaksızın şikayetlerin aktarılabileceği açık kapı politikası.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>3. Zorunlu Mobbing ve Çatışma Yönetimi Eğitimleri</strong>
+                                    Orta ve üst düzey yöneticiler başta olmak üzere tüm personele yönelik zorunlu eğitimler.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>4. Bağımsız ve Gizli Ombudsmanlık / İK Kurulları</strong>
+                                    Şirket içi hiyerarşi ve siyasetten tamamen bağımsız, gizliliğe sadık kurullar.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>5. Kurumsal Etik Şartnamesinin Yazılması</strong>
+                                    Ana tüzüğe saygı, adalet ve şeffaflık ilkelerinin eklenmesi ve disiplin süreçlerinin netleştirilmesi.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>6. Demokratik ve Destekleyici Liderliğin Teşvik Edilmesi</strong>
+                                    Yöneticilerin performans puanlarının ekiplerinin elde tutma (retention) ve mutluluk oranlarına göre belirlenmesi.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>7. Objektif ve 360 Derece Performans Ölçümü</strong>
+                                    Değerlendirmelerin tek yöneticinin inisiyatifinden çıkarılıp astların da amirleri değerlendirmesi.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>8. Sosyal Dokunun ve Ekip Çalışmasının Güçlendirilmesi</strong>
+                                    İş birliğini, güveni ve empatiyi besleyecek kurumsal sosyal sorumluluk ve sosyal etkinlik projeleri.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>9. EAP (Çalışan Destek Programları) Entegrasyonu</strong>
+                                    Çalışanlara 7/24 ücretsiz ve gizli psikolojik, hukuki ve tıbbi danışmanlık hizmeti sunulması.
+                                </div>
+                            </li>
+                            <li class="audit-item" onclick="toggleAuditItem(this, event)">
+                                <input type="checkbox" class="audit-checkbox" onchange="calculateAuditScore()">
+                                <div class="audit-text">
+                                    <strong>10. Dengeli İş Yükü ve Ergonomi Yönetimi</strong>
+                                    İş dağılımlarının İK tarafından düzenli iş analiz metotlarıyla denetlenmesi.
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="audit-result-card">
+                            <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary); text-transform:uppercase;">Kurumsal Mobbing Güvenlik Skoru</span>
+                            <div class="audit-score-text" id="auditScoreVal">0%</div>
+                            <div class="audit-score-bar">
+                                <div class="audit-score-fill" id="auditScoreFill"></div>
+                            </div>
+                            <div style="font-size:0.9rem; font-weight:600; color:var(--text-primary);" id="auditFeedbackText">
+                                Değerlendirmek için lütfen maddeleri işaretleyin.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SONUÇ -->
+                    <h2 class="section-heading" style="margin-top: 40px;">Sonuç ve Stratejik Değerlendirme</h2>
+                    <p class="academic-paragraph">
+                        Bu bilimsel çalışma kapsamında elde edilen bulgular, işyerinde yaşanan mobbing olgusunun hafife alınamayacak, geçici bir kişisel sürtüşme olarak nitelendirilemeyecek kadar büyük, sistemik bir kanser hücresi olduğunu kanıtlamaktadır. Mobbing, bireysel düzeyde insan onurunu ve sağlığını yok eden; anksiyete, depresyon ve tükenmişlik gibi klinik hastalıklara yol açan bir yıkım aracı iken, örgütsel düzeyde verimliliği baltalayan ve finansal kaynakları eriten büyük bir yönetim zafiyetidir.
+                    </p>
+                    <p class="academic-paragraph">
+                        Dolayısıyla, iş yerlerinde mobbingin önlenmesine yönelik etkili İK politikalarının geliştirilmesi, sıfır tolerans kültürünün benimsenmesi ve çalışanların psikolojik güvenliğinin en tepe yönetim seviyesinde garanti altına alınması, sürdürülebilir başarı ve kurumsal sağlık için en kritik gerekliliktir.
+                    </p>
+                </section>
+
+                <!-- SECTION 5: INTERACTIVE LIPT QUIZ -->
+                <section id="teshis" class="page-section">
+                    <h2 class="section-heading">LIPT Tabanlı Mobbing Teşhis Testi</h2>
+                    
+                    <div class="quiz-container">
+                        <div class="quiz-intro">
+                            Bu teşhis testi, Dr. Heinz Leymann'ın LIPT (Leymann Inventory of Psychological Terrorization) envanterindeki 5 ana kategoriyi temsil eden 15 kritik davranış modeline dayanarak hazırlanmıştır. <strong>Test sonuçları akademik bir öngörü sunar ve kesinlikle tıbbi/hukuki bir teşhis yerine geçmez.</strong>
+                        </div>
+                        
+                        <form id="mobbingQuiz" onsubmit="calculateQuizResult(event)">
+                            <!-- Q1 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 1 / Kategori 1 (İletişim)</div>
+                                <div class="quiz-q-text">İş yerinde fikirlerinizi söylerken veya projelerinizi sunarken yöneticiniz ya da meslektaşlarınız tarafından sözünüz sürekli ve kasıtlı olarak kesiliyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q1" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q1" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q1" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q1" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q2 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 2 / Kategori 1 (İletişim)</div>
+                                <div class="quiz-q-text">Size yönelik yüksek sesle bağırmalar, azarlamalar veya topluluk önünde sözel olarak küçük düşürülme durumları yaşanıyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q2" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q2" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q2" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q2" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q3 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 3 / Kategori 1 (İletişim)</div>
+                                <div class="quiz-q-text">Tehdit edici e-postalar, yazılı mesajlar veya gözdağı veren doğrudan konuşmalar alıyor musunuz?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q3" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q3" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q3" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q3" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q4 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 4 / Kategori 2 (Sosyal Ağlar)</div>
+                                <div class="quiz-q-text">İş arkadaşlarınız veya yöneticiniz sizinle konuşmaktan kaçınıyor, odaya girdiğinizde konuşmayı kesiyor veya sizi bir "hayalet" gibi yok sayıyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q4" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q4" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q4" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q4" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q5 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 5 / Kategori 2 (Sosyal Ağlar)</div>
+                                <div class="quiz-q-text">Çalışma masanız veya ofis alanınız diğer çalışanlardan uzak, izole ve yalnız kalacağınız bir yere taşındı mı?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q5" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q5" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q5" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q5" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q6 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 6 / Kategori 3 (Kişisel İtibar)</div>
+                                <div class="quiz-q-text">Arkanızdan asılsız dedikodular yayılması, iftiralara maruz kalma veya karakterinize yönelik karalama kampanyası yürütülüyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q6" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q6" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q6" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q6" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q7 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 7 / Kategori 3 (Kişisel İtibar)</div>
+                                <div class="quiz-q-text">Yürüyüş tarzınız, konuşmanız, ses tonunuz veya fiziksel bir durumunuz iş yerinde alay ve şaka konusu yapılıyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q7" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q7" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q7" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q7" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q8 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 8 / Kategori 3 (Kişisel İtibar)</div>
+                                <div class="quiz-q-text">Akıl sağlığınızın yerinde olmadığı, psikiyatrik tedavi görmeniz gerektiği imasında veya baskısında bulunuluyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q8" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q8" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q8" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q8" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q9 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 9 / Kategori 4 (Yaşam Kalitesi)</div>
+                                <div class="quiz-q-text">Uzmanlığınız ve eğitim seviyenizin tamamen altında, anlamsız, rutin ve angarya niteliğinde işler size zorla yaptırılıyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q9" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q9" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q9" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q9" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q10 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 10 / Kategori 4 (Yaşam Kalitesi)</div>
+                                <div class="quiz-q-text">Yetiştirilmesi neredeyse imkansız olan, kapasitenizin katbekat üstünde iş yükü bindirilerek hata yapmanız hedefleniyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q10" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q10" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q10" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q10" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q11 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 11 / Kategori 4 (Yaşam Kalitesi)</div>
+                                <div class="quiz-q-text">Aldığınız kararlar, mesleki kararlarınız veya iş yetkinlikleriniz rasyonel bir temele dayanmaksızın sürekli sorgulanıyor mu?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q11" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q11" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q11" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q11" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q12 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 12 / Kategori 5 (Sağlık ve Yaşam)</div>
+                                <div class="quiz-q-text">Fiziksel sağlığınızı riske atacak derecede ağır veya elverişsiz koşullarda çalışmaya zorlanıyor musunuz?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q12" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q12" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q12" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q12" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q13 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 13 / Kategori 5 (Sağlık ve Yaşam)</div>
+                                <div class="quiz-q-text">İşyerindeki bu baskılar ve olaylar nedeniyle fiziksel/psikolojik sağlık sorunları (uykusuzluk, baş ağrısı, panik, mide rahatsızlıkları) yaşıyor musunuz?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q13" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q13" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q13" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q13" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q14 -->
+                            <div class="quiz-question-card">
+                                <div class="quiz-q-num">Soru 14 / Kategori 5 (Sağlık ve Yaşam)</div>
+                                <div class="quiz-q-text">İş yerinde yaşanan adaletsizlikler, dışlanmalar veya baskılar sonucunda işten istifa etmeyi (ayrılmayı) ciddi şekilde düşünüyor musunuz?</div>
+                                <div class="quiz-options">
+                                    <label class="quiz-option"><input type="radio" name="q14" value="0" required> Hiçbir zaman (0 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q14" value="1"> Bazen (1 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q14" value="2"> Sık Sık (Haftada en az 1 kez) (2 Puan)</label>
+                                    <label class="quiz-option"><input type="radio" name="q14" value="3"> Sürekli (Her gün / Devamlı) (3 Puan)</label>
+                                </div>
+                            </div>
+
+                            <!-- Q15 / Duration -->
+                            <div class="quiz-duration-card">
+                                <div class="quiz-q-text" style="margin-bottom:8px;">Kritik Kriter: Süreklilik Süresi</div>
+                                <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom: 12px;">
+                                    Heinz Leymann'ın mobbing tanımına göre, davranışların mobbing olarak nitelendirilmesinde maruz kalma süresi temel bir kriterdir.
+                                </p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option" style="background-color: var(--bg-secondary);">
+                                        <input type="radio" name="duration" value="less" required>
+                                        Bu durumları toplamda 6 aydan daha kısa bir süredir yaşıyorum.
+                                    </label>
+                                    <label class="quiz-option" style="background-color: var(--bg-secondary);">
+                                        <input type="radio" name="duration" value="more">
+                                        Bu durumları 6 ay veya daha uzun süredir kesintisiz yaşıyorum.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="quiz-submit-btn">Test Sonucunu Analiz Et</button>
+                        </form>
+                    </div>
+
+                    <!-- Academic References Section inside Diagnosis Tab -->
+                    <h2 class="section-heading" style="margin-top: 40px;">Rapor Kaynakçası</h2>
+                    <ul class="bib-list">
+                        <li class="bib-item">Acar, Ahmet Cevat. (2013). <em>İnsan kaynakları yönetimi</em>. İstanbul: Beta Yayıncılık.</li>
+                        <li class="bib-item">Akgeyik, Tekin. (2007). <em>İnsan kaynakları yönetimi boyutuyla mobbing</em>. İstanbul: Beta Yayıncılık.</li>
+                        <li class="bib-item">Avcı, Umut, & Kaya, Uğur. (2010). Yıldırma (mobbing) ve işten ayrılma niyeti arasındaki ilişki. <em>Amme İdaresi Dergisi</em>, 43(4), 133-156.</li>
+                        <li class="bib-item">Aydın, Onur, & Öcel, Hüseyin. (2009). İşyerinde psikolojik taciz ve iş tatmini arasındaki ilişki. <em>Erciyes Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi</em>, 33, 95-111.</li>
+                        <li class="bib-item">Aydın, Şule. (2008). İşyerinde psikolojik şiddet ve çalışan motivasyonu ilişkisi. <em>Marmara Üniversitesi İİBF Dergisi</em>, 25(2), 67-82.</li>
+                        <li class="bib-item">Balay, Refik. (2000). <em>Yönetici ve öğretmenlerde örgütsel bağlılık</em>. Ankara: Nobel Yayın Dağıtım.</li>
+                        <li class="bib-item">Baykal, Ayşen Nazlı. (2005). <em>Yutucu rekabet kanuni devrinde işyerinde psikolojik taciz</em>. İstanbul: Sistem Yayıncılık.</li>
+                        <li class="bib-item">Bingöl, Dursun. (2014). <em>İnsan kaynakları yönetimi</em>. İstanbul: Beta Basım Yayım.</li>
+                        <li class="bib-item">Cemaloğlu, Necati. (2007). Örgütlerin kaçınılmaz sorunu: Yıldırma. <em>Bilig Türk Dünyası Sosyal Bilimler Dergisi</em>, 42, 111-126.</li>
+                        <li class="bib-item">Çelik, Mehmet, & Koç, Fatih. (2014). Mobbing ile işten ayrılma niyeti arasındaki ilişkinin incelenmesi. <em>Çalışma İlişkileri Dergisi</em>, 5(1), 88-104.</li>
+                        <li class="bib-item">Çobanoğlu, Şaban. (2005). <em>Mobbing: İşyerinde duygusal saldırı ve mücadele yöntemleri</em>. İstanbul: Timaş Yayınları.</li>
+                        <li class="bib-item">Demir, Gülşah. (2009). İşyerinde psikolojik taciz ve örgütsel sonuçları. <em>Yönetim Bilimleri Dergisi</em>, 7(1), 69-84.</li>
+                        <li class="bib-item">Demir, Mahmut, & Tütüncü, Ömer. (2010). Mobbingin örgütsel bağlılık ve işten ayrılma niyeti üzerine etkisi. <em>Anatolia: Turizm Araştırmaları Dergisi</em>, 21(1), 64-74.</li>
+                        <li class="bib-item">Eğinli, Ayşe Temel, & Bitirim, Selin. (2010). İşyerinde psikolojik taciz ve iş tatmini ilişkisi. <em>Atatürk Üniversitesi İktisadi ve İdari Bilimler Dergisi</em>, 24(3), 35-52.</li>
+                        <li class="bib-item">Eroğlu, Şeyma Gül. (2015). <em>Örgütsel davranışta mobbing</em>. Ankara: Nobel Akademik Yayıncılık.</li>
+                        <li class="bib-item">Ertürk, Ahmet. (2013). Mobbing davranışlarının örgütsel bağlılık üzerine etkisi. <em>Uluslararası Yönetim İktisat ve İşletme Dergisi</em>, 9(19), 109-122.</li>
+                        <li class="bib-item">Gökçe, A. Turan. (2008). Mobbing: İş yerinde yıldırma. <em>Dicle Üniversitesi Ziya Gökalp Eğitim Fakültesi Dergisi</em>, 10, 53-70.</li>
+                        <li class="bib-item">Gül, Hasan. (2002). Örgütsel bağlılık yaklaşımlarının mukayesesi ve değerlendirmesi. <em>Ege Akademik Bakış Dergisi</em>, 2(1), 37-56.</li>
+                        <li class="bib-item">Karcıoğlu, Fatih, & Akbaş, Selami. (2010). İşyerinde psikolojik şiddet ve iş tatmini ilişkisi. <em>Atatürk Üniversitesi İktisadi ve İdari Bilimler Dergisi</em>, 24(3), 139-161.</li>
+                        <li class="bib-item">Kaya, Harun, & Özdevecioğlu, Mahmut. (2008). Örgütsel sessizlik ve örgütsel verimlilik ilişkisi. <em>İstanbul Üniversitesi İşletme Fakültesi Dergisi</em>, 37(2), 94-108.</li>
+                        <li class="bib-item">Kaya, Murat. (2010). Çalışma hayatında mobbing ve psikolojik etkileri. <em>Türk İdare Dergisi</em>, 467, 191-212.</li>
+                        <li class="bib-item">Keser, Aşkın. (2006). <em>Çalışma yaşamında motivasyon</em>. İstanbul: Alfa Aktüel Yayınları.</li>
+                        <li class="bib-item">Köse, Sevinç, & Uysal, Şeref. (2010). Mobbing ve çalışan üzerindeki etkileri. <em>Kamu-İş Dergisi</em>, 11(4), 139-154.</li>
+                        <li class="bib-item">Özdemir, Mehmet. (2015). İnsan kaynakları yönetimi açısından mobbing. <em>Hak-İş Uluslararası Emek ve Toplum Dergisi</em>, 4(9), 108-120.</li>
+                        <li class="bib-item">Özler, Derya Ergun, & Mercan, Nuray. (2009). Yöneticilerin örgütsel bağlılık, iş tatmini ve mobbing algıları arasındaki ilişkiler. <em>Celal Bayar Üniversitesi İİBF Yönetim ve Ekonomi Dergisi</em>, 16(1), 69-85.</li>
+                        <li class="bib-item">Özen, Şükrü. (2007). İşyerinde psikolojik şiddet ve nedenleri. <em>İş Güç Endüstri İlişkileri ve İnsan Kaynakları Dergisi</em>, 9(3), 107-134.</li>
+                        <li class="bib-item">Örücü, Edip, & Özafşarlıoğlu, Sevil. (2013). Örgütlerde işgören motivasyonu ve motivasyonu etkileyen faktörler. <em>Cumhuriyet Üniversitesi İktisadi ve İdari Bilimler Dergisi</em>, 14(1), 335-359.</li>
+                        <li class="bib-item">Polatcı, Sema, & Kaya, Ahmet. (2015). Psikolojik tacizin çalışanlar üzerindeki etkileri. <em>Süleyman Demirel Üniversitesi Sosyal Bilimler Enstitüsü Dergisi</em>, 21, 49-63.</li>
+                        <li class="bib-item">Şahin, Burak. (2014). İşyerinde psikolojik tacizin örgütsel verimlilik üzerindeki etkileri. <em>Hak-İş Uluslararası Emek ve Toplum Dergisi</em>, 3(6), 118-132.</li>
+                        <li class="bib-item">Yavuz, Hakan. (2007). Çalışanlarda mobbing algısını etkileyen faktörler. <em>Kamu-İş Dergisi</em>, 9(4), 37-58.</li>
+                        <li class="bib-item">Yildirim, Aynur, & Yıldırım, Dilek. (2007). Sağlık alanında çalışan hemşirelerde mobbing davranışları. <em>Cumhuriyet Üniversitesi Hemşirelik Yüksekokulu Dergisi</em>, 11(4), 1-7.</li>
+                        <li class="bib-item">Yıldız, Serdar. (2013). Mobbingin örgütsel sonuçları. <em>Süleyman Demirel Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi</em>, 18(1), 133-153.</li>
+                        <li class="bib-item">Yıldız, Serdar, & Kılıç, Selim. (2016). İşyerinde mobbingle mücadelede insan kaynakları politikaları. <em>Sakarya İktisat Dergisi</em>, 5(2), 84-97.</li>
+                        <li class="bib-item">Yücetürk, Elif Eda. (2012). <em>Örgütlerde mobbing ve insan kaynakları yönetimi</em>. Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 14(2), 89-104.</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Sticky Bottom Navigation Bar (Mobile Only) -->
+        <nav class="bottom-nav">
+            <button class="bottom-nav-item active" data-target="kapak" onclick="switchSection('kapak')">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Özet</span>
+            </button>
+            <button class="bottom-nav-item" data-target="teori" onclick="switchSection('teori')">
+                <svg viewBox="0 0 24 24"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/></svg>
+                <span>Teori</span>
+            </button>
+            <button class="bottom-nav-item" data-target="etkiler" onclick="switchSection('etkiler')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                <span>Etkiler</span>
+            </button>
+            <button class="bottom-nav-item" data-target="ik" onclick="switchSection('ik')">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                <span>İK</span>
+            </button>
+            <button class="bottom-nav-item" data-target="teshis" onclick="switchSection('teshis')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Teşhis</span>
+            </button>
+        </nav>
+
+        <!-- Scroll to top button -->
+        <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Yukarı Çık">
+            <svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+        </button>
+
+        <!-- Diagnostic Test Modal Result Popup -->
+        <div class="quiz-result-overlay" id="quizOverlay">
+            <div class="quiz-result-card-pop">
+                <div class="gauge-container">
+                    <div class="gauge-circle" id="gaugeCircle">
+                        <div class="gauge-inner">
+                            <span class="gauge-score" id="gaugeScoreText">0/45</span>
+                            <span class="gauge-label">LIPT Puanı</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-result-level" id="quizResultLevel">Teşhis Ediliyor...</div>
+                <div class="quiz-result-desc" id="quizResultDesc">Lütfen bekleyin...</div>
+                <button class="quiz-close-btn" onclick="closeQuizOverlay()">Kapat ve İncele</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTIVE FEATURES -->
+    <script>
+        // THEME MANAGEMENT (Try-Catch safe for WebView sandboxes)
+        const themeToggle = document.getElementById('themeToggle');
+        let currentTheme = 'light';
+        try {
+            currentTheme = localStorage.getItem('theme') || 'light';
+        } catch (e) {
+            console.warn('localStorage access blocked:', e);
+        }
+        
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            try {
+                localStorage.setItem('theme', newTheme);
+            } catch (e) {
+                console.warn('localStorage write blocked:', e);
+            }
+        });
+
+        // SECTION SWITCHER (TABS)
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Show active section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update Desktop Sidebar active states
+            document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
+                if (btn.getAttribute('data-target') === sectionId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update Mobile Bottom Nav active states
+            document.querySelectorAll('.bottom-nav-item').forEach(btn => {
+                if (btn.getAttribute('data-target') === sectionId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // LEYMANN STEPPER TIMELINE
+        function activateStep(stepNum) {
+            document.querySelectorAll('.step-wrapper').forEach((step, idx) => {
+                if (idx + 1 === stepNum) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('.step-content').forEach((content, idx) => {
+                if (idx + 1 === stepNum) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        // ACCORDION FOR 45 BEHAVIORS
+        function toggleAccordion(cardId) {
+            const card = document.getElementById(cardId);
+            const isOpen = card.classList.contains('open');
+            
+            // Close other accordions
+            document.querySelectorAll('.beh-category-card').forEach(c => {
+                c.classList.remove('open');
+            });
+
+            if (!isOpen) {
+                card.classList.add('open');
+            }
+        }
+
+        // FILTER / SEARCH 45 BEHAVIORS
+        function filterBehaviors() {
+            const query = document.getElementById('behaviorSearch').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.beh-category-card');
+            
+            cards.forEach(card => {
+                const items = card.querySelectorAll('.beh-item');
+                let cardHasMatches = false;
+
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(query)) {
+                        item.style.display = 'block';
+                        cardHasMatches = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                if (cardHasMatches || query === '') {
+                    card.style.display = 'block';
+                    if (query !== '') {
+                        card.classList.add('open'); // Open category card if it has matching search results
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // INTERACTIVE SVG/CSS FLOW DIAGRAM DETAILS
+        function showDiagramDetail(type) {
+            const detailsBox = document.getElementById('diagramDetails');
+            let content = '';
+
+            switch (type) {
+                case 'ust':
+                    content = `<strong>Yukarıdan Aşağıya Mobbing (Dikey):</strong> Hiyerarşik olarak gücü elinde bulunduran yönetici veya şeflerin astlarına uyguladığı sindirme yöntemidir. En sık rastlanan mobbing türüdür (%80+). Tetikleyicileri; narsisizm, yetersizlik hissi, koltuğu kaybetme korkusu veya çalışanın başarısını kıskanmadır. Kurumsal çözümü: İK tarafından yöneticilerin 360 derece değerlendirilmesidir.`;
+                    break;
+                case 'ast':
+                    content = `<strong>Aşağıdan Yukarıya Mobbing (Dikey):</strong> Astların örgütlenerek veya birleşerek bir yöneticinin (genellikle yeni atanan) otoritesini sabote etmesi, ondan bilgi saklaması veya onu başarısız göstermeye çalışması durumudur. Nadir görülür ancak ekip içi huzuru tamamen yok eder. Tetikleyicileri: Örgüt içi kayırmacılık, dışarıdan atanan yöneticiye tepki veya ekipten birinin terfi ettirilmemesidir.`;
+                    break;
+                case 'yatay':
+                    content = `<strong>Eşdeğerler Arası Mobbing (Yatay):</strong> Benzer statü, unvan veya yetkilere sahip çalışma arkadaşları arasında yaşanır. Genellikle terfi yarışı, kıskançlık, klikleşmeler veya kişisel uyumsuzluklardan tetiklenir. Üst yönetim sürece dahil olmayıp göz yumarsa kronikleşir. Kurumsal çözümü: İşbirliğini teşvik eden adil ödüllendirme mekanizmaları kurulmasıdır.`;
+                    break;
+            }
+            detailsBox.innerHTML = content;
+            detailsBox.style.borderColor = 'var(--accent-primary)';
+            detailsBox.style.backgroundColor = 'rgba(var(--accent-primary-rgb), 0.05)';
+        }
+
+        // STRATEJIK IK MODEL DETAILS
+        function showIkDetail(node) {
+            const infoBox = document.getElementById('ikInfoBox');
+            let content = '';
+
+            switch (node) {
+                case 'strateji':
+                    content = `<strong>İş Stratejisi:</strong> Kurumun tepe yönetim hedefleri. Mobbing karşıtı "Sıfır Tolerans" politikasının şirketin ana vizyon tüzüğüne eklenmesi, tüm yönetim katmanlarının mobbingle mücadeleye dahil olmasını zorunlu kılar.`;
+                    break;
+                case 'ik':
+                    content = `<strong>Stratejik İK Yönetimi:</strong> Mobbing ihbar hatları, bağımsız disiplin ombudsman kurulları ve gizliliğin tam korunduğu şikayet/destek mekanizmalarının tasarlanması. Güven ve adaletin kurumsal çerçevesini çizer.`;
+                    break;
+                case 'liderlik':
+                    content = `<strong>Liderlik & Adil Ödüllendirme:</strong> Yöneticilerin sadece ciro rasyolarına göre değil, ekiplerindeki mutluluk ve elde tutma (retention) oranlarına göre de değerlendirilmesi. Adil başarı kriterleri, yöneticilerin gücü kötüye kullanmasını engeller.`;
+                    break;
+                case 'org':
+                    content = `<strong>Organizasyonel Uyum:</strong> Saygı, şeffaflık ve empatiye dayalı bir örgüt kültürü oluşturulması. İşe alım, uyum ve kurum içi iletişimde etik davranış tüzüğünün rehber alınması sağlanır.`;
+                    break;
+                case 'sonuc':
+                    content = `<strong>İş Sonuçları:</strong> Sağlıklı ve mobbingsiz bir ortamın doğal çıktısıdır. Düşük personel devir hızı, azalan devamsızlıklar, artan kurumsal sadakat, yüksek yaratıcılık ve sürdürülebilir kurumsal verimliliktir.`;
+                    break;
+            }
+            infoBox.innerHTML = content;
+            infoBox.style.borderColor = 'var(--accent-secondary)';
+            infoBox.style.backgroundColor = 'rgba(var(--accent-secondary-rgb), 0.05)';
+        }
+
+        // CHECKLIST AUDIT MATH
+        function toggleAuditItem(item, event) {
+            const checkbox = item.querySelector('.audit-checkbox');
+            if (event.target === checkbox) {
+                // Let the checkbox change run calculateAuditScore
+                return;
+            }
+            checkbox.checked = !checkbox.checked;
+            calculateAuditScore();
+        }
+
+        function calculateAuditScore() {
+            const checkboxes = document.querySelectorAll('.audit-checkbox');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    checkedCount++;
+                    cb.parentElement.style.backgroundColor = 'rgba(var(--accent-secondary-rgb), 0.08)';
+                } else {
+                    cb.parentElement.style.backgroundColor = 'var(--bg-primary)';
+                }
+            });
+
+            const score = (checkedCount / checkboxes.length) * 100;
+            const scoreText = document.getElementById('auditScoreVal');
+            const scoreFill = document.getElementById('auditScoreFill');
+            const feedbackText = document.getElementById('auditFeedbackText');
+
+            scoreText.textContent = `${score}%`;
+            scoreFill.style.width = `${score}%`;
+
+            if (score <= 30) {
+                feedbackText.textContent = "Toksik veya Korumasız İşyeri Kültürü (Yüksek Risk)";
+                feedbackText.style.color = 'var(--risk-high)';
+                scoreText.style.color = 'var(--risk-high)';
+                scoreFill.style.backgroundColor = 'var(--risk-high)';
+            } else if (score <= 70) {
+                feedbackText.textContent = "Gelişmekte Olan İK Altyapısı (Orta Risk)";
+                feedbackText.style.color = 'var(--risk-med)';
+                scoreText.style.color = 'var(--risk-med)';
+                scoreFill.style.backgroundColor = 'var(--risk-med)';
+            } else {
+                feedbackText.textContent = "Sağlıklı ve Güvenli Çalışma Ortamı (Düşük Risk / Örnek Kurum)";
+                feedbackText.style.color = 'var(--risk-low)';
+                scoreText.style.color = 'var(--risk-low)';
+                scoreFill.style.backgroundColor = 'var(--risk-low)';
+            }
+        }
+
+        // LIPT QUIZ RESULTS DIAGNOSIS WIDGET
+        function calculateQuizResult(event) {
+            event.preventDefault();
+            
+            // Calculate sum of checked inputs
+            const form = document.getElementById('mobbingQuiz');
+            let score = 0;
+            let hasWeeklyTaciz = false;
+
+            // Collect questions Q1 - Q14
+            for (let i = 1; i <= 14; i++) {
+                const radio = form.querySelector(`input[name="q${i}"]:checked`);
+                if (radio) {
+                    const val = parseInt(radio.value);
+                    score += val;
+                    if (val >= 2) {
+                        hasWeeklyTaciz = true; // Selected "Sık Sık" or "Sürekli"
+                    }
+                }
+            }
+
+            const durationRadio = form.querySelector('input[name="duration"]:checked');
+            const durationVal = durationRadio ? durationRadio.value : 'less';
+
+            // Show results in overlay modal
+            const overlay = document.getElementById('quizOverlay');
+            const scoreText = document.getElementById('gaugeScoreText');
+            const levelText = document.getElementById('quizResultLevel');
+            const descText = document.getElementById('quizResultDesc');
+            const circle = document.getElementById('gaugeCircle');
+
+            scoreText.textContent = `${score}/42`;
+            
+            // Calculate percentage for conic-gradient gauge
+            const percent = (score / 42) * 360;
+            
+            let color = 'var(--risk-low)';
+            let level = '';
+            let desc = '';
+
+            // Heinz Leymann Kriterleri check:
+            // Leymann'a göre haftada en az bir kez (bizde val >= 2 olan) ve en az 6 aydır (duration === 'more') devam ediyorsa mobbing teşhisi konur.
+            if (durationVal === 'more' && hasWeeklyTaciz) {
+                color = 'var(--risk-severe)';
+                level = "KRİTİK DÜZEY: Sistemik Mobbing Mağduru Olabilirsiniz";
+                desc = `<strong>Akademik Değerlendirme:</strong> Heinz Leymann'ın LIPT kriterlerine (Haftada en az bir kez ve en az 6 ay süreklilik) uymaktasınız. İşyerinizde psikolojik tacize maruz kaldığınız değerlendirilmektedir. <br><br>
+                <strong>Hukuki ve Stratejik Öneriler:</strong> <br>
+                1. <strong>Mobbing Günlüğü Tutun:</strong> Maruz kaldığınız tüm olayları tarih, saat, yer, uygulayan kişi ve varsa şahitleriyle birlikte detaylıca not alın.<br>
+                2. <strong>Yazılı Delil Biriktirin:</strong> Size gönderilen mobbing içerikli tüm e-postaları, mesajları ve belgeleri güvenli (şirket dışı) bir sürücüye yedekleyin.<br>
+                3. <strong>İK'ya Şikayette Bulunun:</strong> Şirket içi soruşturma komisyonunun kurulmasını talep eden yazılı bir şikayet dilekçesi verin. Tutanak isteyin.<br>
+                4. <strong>Hukuki Haklarınızı Kullanın:</strong> Gerekirse ihtarname çekme, istifa durumunda haklı nedenle fesih yaparak kıdem tazminatı talep etme ve manevi tazminat davası açma haklarınızı bir avukat eşliğinde değerlendirin.<br>
+                5. <strong>Ruhsal Sağlığınızı Koruyun:</strong> TSSB ve anksiyete hasarlarına karşı bir klinik psikolog veya psikiyatrdan profesyonel destek alın. Alınan raporlar hukuki süreçte delil teşkil eder.`;
+            } else if (score >= 12 && hasWeeklyTaciz) {
+                color = 'var(--risk-high)';
+                level = "YÜKSEK RİSK: Erken Aşama / Tırmanan Çatışma";
+                desc = `<strong>Akademik Değerlendirme:</strong> Yüksek puanlı belirtileriniz mevcut ancak süre kriteri henüz 6 ayı doldurmamış. Süreç, Leymann'ın 1. ve 2. çatışma aşamaları arasında olup hızla kronik mobbinge dönüşme eğilimindedir. <br><br>
+                <strong>Önleyici Öneriler:</strong> <br>
+                1. Olayları yazılı olarak kaydetmeye şimdiden başlayın.<br>
+                2. Tacizi gerçekleştiren kişiyle net, kararlı ve mesafeli bir dille konuşarak bu davranışları kabul etmediğinizi yazılı (e-posta ile) beyan edin.<br>
+                3. Şirketin İK departmanına durum tırmanmadan resmi bir bilgilendirme yapın.`;
+            } else if (score >= 5) {
+                color = 'var(--risk-med)';
+                level = "ORTA DÜZEY RİSK: İşyeri Huzursuzluğu ve Çatışma";
+                desc = `<strong>Akademik Değerlendirme:</strong> İşyerinizde bazı olumsuz davranışlara maruz kalıyorsunuz ancak bunlar henüz yoğun veya sistematik bir mobbing aşamasına ulaşmamış görünüyor. Bunlar geçici veya çözülebilir departman içi çatışmalar olabilir. <br><br>
+                <strong>Öneriler:</strong> <br>
+                1. Çatışmanın kaynağını anlamaya çalışın. Empati ve açık iletişim kanallarını kullanın.<br>
+                2. Yönetici veya İK ile yapıcı bir toplantı talep ederek iş dağılımı veya iletişim tarzı üzerindeki aksaklıkları çözmeyi teklif edin.<br>
+                3. Sorunları işyerindeki diğer çalışma arkadaşlarınızla paylaşarak sosyal bağlarınızı koruyun.`;
+            } else {
+                color = 'var(--risk-low)';
+                level = "GÜVENLİ BÖLGE: Düşük / Sıfır Mobbing Riski";
+                desc = `<strong>Akademik Değerlendirme:</strong> Tebrikler. Test sonuçlarınıza göre işyerinizde mobbing belirtileri saptanmamıştır. Çalışma ortamınız psikolojik olarak güvenli sınırlar içerisindedir. <br><br>
+                <strong>Öneriler:</strong> <br>
+                Kurumunuzun saygılı ve adil kültürünü korumak adına İKY etik tüzüğünün uygulanmasına destek vermeye devam edin.`;
+            }
+
+            // Update gauge styles
+            circle.style.background = `conic-gradient(${color} ${percent}deg, var(--border-color) ${percent}deg)`;
+            levelText.textContent = level;
+            levelText.style.color = color;
+            descText.innerHTML = desc;
+
+            overlay.style.display = 'flex';
+        }
+
+        function closeQuizOverlay() {
+            document.getElementById('quizOverlay').style.display = 'none';
+        }
+
+        // SCROLL TO TOP UTILITY
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.style.display = 'flex';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    
+        // Tiiny.host banner offset correction
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hostname.includes('tiiny')) {
+                const bottomNav = document.querySelector('.bottom-nav');
+                const scrollTopBtn = document.getElementById('scrollTopBtn');
+                if (bottomNav) {
+                    bottomNav.style.bottom = '50px';
+                    // Add a slight border to make the floating look premium
+                    bottomNav.style.borderBottom = '1px solid var(--border-color)';
+                    bottomNav.style.boxShadow = '0 -4px 15px rgba(0, 0, 0, 0.15)';
+                }
+                if (scrollTopBtn) {
+                    scrollTopBtn.style.bottom = '130px';
+                }
+            }
+        });
+</script>
+</body>
+</html>
